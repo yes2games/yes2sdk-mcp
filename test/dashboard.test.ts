@@ -899,11 +899,15 @@ describe("the key never leaks", () => {
 });
 
 describe("server instructions", () => {
-  it("describe the upload flow", async () => {
+  it("name every dashboard tool and leave the upload steps to the tools", async () => {
     const { client } = await connect(NO_KEY);
     const instructions = client.getInstructions() ?? "";
     for (const name of DASHBOARD_TOOLS) expect(instructions).toContain(name);
     expect(instructions).toContain("YES2_API_KEY");
-    expect(instructions).toContain("inspectorUrl");
+    expect(instructions).not.toContain("index.html at the zip root");
+    const { tools } = await client.listTools();
+    const description = (name: string) => tools.find((t) => t.name === name)?.description;
+    expect(description("prepare_upload")).toContain("zip the built game with index.html at the root of the zip");
+    expect(description("get_build_status")).toContain("Inspector link");
   });
 });

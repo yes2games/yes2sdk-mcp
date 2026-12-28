@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The server instructions build their module list from the modules `get_api_reference` takes,
+  and leave the upload and edit steps to the tool descriptions. A test keeps the instructions and
+  every tool description within 4,096 characters.
+
 ## 0.4.0 (2026-10-26)
 
 Everything since 0.3.1. The hosted server (`https://mcp.yes2games.com/mcp`) has been running
