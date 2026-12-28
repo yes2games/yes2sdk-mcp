@@ -19,6 +19,7 @@ A Model Context Protocol server for the Yes2SDK, over Streamable HTTP and stdio.
 - Adding a page to the allow-list in `scripts/sync-docs.mjs` publishes it: read it first.
 - The version lives only in `package.json`.
 - A caller's dashboard API key is used for that request only: never store, log or return it.
+- `test/phase1-parity.test.ts` compares the server's answers, tool list and instructions included, with `test/fixtures/phase1-http.json`. After a change to a tool or to the instructions, run `npm run build && npx tsx test/helpers/capture-phase1.ts "$PWD"` and account for every changed line of the fixture.
 - A new or renamed tool also changes the count in `scripts/smoke-test.mjs` and the two plugin repositories, `yes2sdk-claude-plugins` and `yes2sdk-codex-plugins`.
 
 ## Merge and release
