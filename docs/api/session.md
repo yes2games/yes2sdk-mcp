@@ -47,7 +47,7 @@ Information about the current play session: device, locale, country, entry point
 | `getSDKVersion` | None⁵ | None⁵ | None⁵ | None⁵ | None⁵ | None⁵ | None⁵ |
 | `isAudioEnabled` | None⁶ | None⁶ | Ready¹¹ | None⁶ | Ready² | None⁶ | None⁶ |
 
-¹ Locale is derived, not from a dedicated locale API: Poki prefers `PokiSDK.getLanguage()`; CrazyGames uses the system **country code** (`getSystemInfo().countryCode`), not a language; GameDistribution and Jest use the browser. All fall back to `navigator.language` (Jest falls back to `"en"` when the browser gives none).
+¹ Locale is derived, not from a dedicated locale API: Poki prefers `PokiSDK.getLanguage()`; CrazyGames prefers `user.systemInfo.locale` (e.g. `"en-US"`), never the country code; GameDistribution and Jest use the browser. All fall back to `navigator.language` (Jest falls back to `"en"` when the browser gives none).
 ² From `ytgame.system.getLanguage()` / `ytgame.system.isAudioEnabled()`.
 ³ Derived from `window.innerWidth/Height` or user-agent sniffing, not a platform API.
 ⁴ Only `document.referrer`; UTM fields are `null`.
